@@ -2,18 +2,19 @@
 // PRODUCTOS - CARGADOS DESDE CSV EN GITHUB
 // ============================================
 
-// 🔴 CAMBIA ESTA URL POR LA URL RAW DE TU CSV EN GITHUB
-const CSV_URL = 'https://raw.githubusercontent.com/elresolvito/main/data/productos.csv';
+// ✅ URL corregida apuntando a tu usuario y carpeta real (con %20 por el espacio)
+const CSV_URL = 'https://raw.githubusercontent.com/Pkzll-010277/Resolvito/main/csv/Productos_ElResolvito%20-%20Productos_ElResolvito.csv';
 
 // Productos de respaldo (por si falla la conexión)
 const PRODUCTOS_RESERVA = [
-    { id: 1, nombre: "Atún en lata", precio: 540, imagen: "https://i.postimg.cc/76xHK6zt/atun_precio_500.png", categoria: "Alimentos y conservas", descripcion: "Lata 200g", destacado: "SI" },
-    { id: 2, nombre: "Café Dualis 250g", precio: 1450, imagen: "https://i.postimg.cc/WbZBX2hN/cafe_dualis_250_g_precio_1450.png", categoria: "Alimentos y conservas", descripcion: "Paquete 250g", destacado: "SI" },
-    { id: 3, nombre: "Cartón de huevo 30u", precio: 3000, imagen: "https://i.postimg.cc/sDWkwVvv/carton_de_huevo_30_u_precio_3000.png", categoria: "Alimentos y conservas", descripcion: "Cartón", destacado: "SI" }
+    { id: 1, nombre: "Atún en lata", precio: 540, imagen: "https://placehold.co/300x300/2E7D32/white?text=Atun", categoria: "Alimentos y conservas", descripcion: "Lata 200g", destacado: "SI" },
+    { id: 2, nombre: "Café Dualis 250g", precio: 1450, imagen: "https://placehold.co/300x300/2E7D32/white?text=Cafe", categoria: "Alimentos y conservas", descripcion: "Paquete 250g", destacado: "SI" },
+    { id: 3, nombre: "Cartón de huevo 30u", precio: 3000, imagen: "https://placehold.co/300x300/2E7D32/white?text=Huevos", categoria: "Alimentos y conservas", descripcion: "Cartón", destacado: "SI" }
 ];
 
-let PRODUCTS = [];
-let FEATURED_PRODUCTS = [];
+// ✅ Usamos var / asignación directa a window para evitar conflictos entre scripts
+window.PRODUCTS = window.PRODUCTS || [];
+window.FEATURED_PRODUCTS = window.FEATURED_PRODUCTS || [];
 
 // Función para cargar productos desde CSV en GitHub
 async function cargarProductosDesdeCSV() {
@@ -34,8 +35,8 @@ async function cargarProductosDesdeCSV() {
             throw new Error('CSV vacío o con una sola línea');
         }
         
-        // Obtener encabezados (primera línea)
-        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+        // Obtener encabezados (primera línea) limpiando BOM si existe
+        const headers = lines[0].replace(/^\uFEFF/, '').split(',').map(h => h.trim().toLowerCase());
         console.log('📋 Encabezados encontrados:', headers);
         
         const productos = [];
@@ -85,20 +86,17 @@ async function cargarProductosDesdeCSV() {
         
         if (productos.length > 0) {
             console.log(`✅ Cargados ${productos.length} productos desde GitHub CSV`);
-            PRODUCTS = productos;
+            
+            // Actualizar variables globales directamente
+            window.PRODUCTS = productos;
             
             // Actualizar productos destacados
-            FEATURED_PRODUCTS = PRODUCTS.filter(p => {
+            window.FEATURED_PRODUCTS = window.PRODUCTS.filter(p => {
                 const destacado = p.destacado ? p.destacado.toString().toUpperCase() : '';
                 return destacado === 'SI' || destacado === 'SÍ';
             });
             
-            console.log(`⭐ ${FEATURED_PRODUCTS.length} productos destacados`);
-            
-            // Actualizar variables globales
-            window.PRODUCTS = PRODUCTS;
-            window.FEATURED_PRODUCTS = FEATURED_PRODUCTS;
-            
+            console.log(`⭐ ${window.FEATURED_PRODUCTS.length} productos destacados`);
             return true;
         } else {
             throw new Error('No se encontraron productos en el CSV');
@@ -106,10 +104,11 @@ async function cargarProductosDesdeCSV() {
     } catch (error) {
         console.error('❌ Error cargando desde GitHub CSV:', error);
         console.log('📦 Usando productos de respaldo');
-        PRODUCTS = PRODUCTOS_RESERVA;
-        FEATURED_PRODUCTS = PRODUCTOS_RESERVA.filter(p => p.destacado === 'SI');
-        window.PRODUCTS = PRODUCTS;
-        window.FEATURED_PRODUCTS = FEATURED_PRODUCTS;
+        
+        window.PRODUCTS = PRODUCTOS_RESERVA;
+        window.FEATURED_PRODUCTS = PRODUCTOS_RESERVA.filter(p => p.destacado === 'SI');
+        
+        console.log(`⭐ ${window.FEATURED_PRODUCTS.length} productos de respaldo`);
         return false;
     }
 }
@@ -483,13 +482,11 @@ async function cargarProductosDesdeCSV() {
         window.updateCartUI();
         
         console.log('✅ El Resolvito JS inicializado correctamente');
-        console.log(`📦 ${PRODUCTS.length} productos disponibles`);
-        console.log(`⭐ ${FEATURED_PRODUCTS.length} productos destacados`);
+        console.log(`📦 ${window.PRODUCTS.length} productos disponibles`);
+        console.log(`⭐ ${window.FEATURED_PRODUCTS.length} productos destacados`);
     });
 
 })();
-
-
 
 window.debugCart = function() {
     console.log('=== DEBUG CARRITO ===');
@@ -508,6 +505,6 @@ window.debugCart = function() {
         console.log('overlay hidden:', overlay.classList.contains('hidden'));
     }
     
-    console.log('📦 Productos totales:', PRODUCTS.length);
-    console.log('⭐ Productos destacados:', FEATURED_PRODUCTS.length);
+    console.log('📦 Productos totales:', window.PRODUCTS.length);
+    console.log('⭐ Productos destacados:', window.FEATURED_PRODUCTS.length);
 };
