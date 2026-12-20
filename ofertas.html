@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     
-    <!-- ESTILOS (ORDEN CORRECTO) -->
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/ofertas.css">
     
@@ -20,7 +20,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Configuración de Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -41,18 +40,13 @@
 </head>
 <body class="bg-white text-gray-800">
 
-    <!-- Transición suave entre páginas -->
     <div id="pageFade" class="fixed inset-0 bg-white z-[100] opacity-0 transition-opacity duration-200 pointer-events-none"></div>
 
-    <!-- Componentes fijos -->
+    <!-- Componentes -->
     <div id="header-container"></div>
     <div id="mobile-menu-container"></div>
     <div id="floating-buttons-container"></div>
 
-    <!-- ============================================ -->
-    <!-- CONTENIDO DE OFERTAS -->
-    <!-- ============================================ -->
-    
     <!-- Hero -->
     <section class="bg-gradient-to-br from-chancla-azul to-chancla-rosa text-white py-16 px-4">
         <div class="container mx-auto text-center">
@@ -67,7 +61,7 @@
         </div>
     </section>
 
-    <!-- Grid de Chanclas (reemplaza al carrusel) -->
+    <!-- Grid de Chanclas -->
     <section class="py-12">
         <div class="container mx-auto px-4">
             
@@ -76,12 +70,10 @@
                 <p class="text-gray-600">Precio especial por mayoreo: <span class="font-bold text-cuban-green text-2xl">$3,500</span> cada par</p>
             </div>
             
-            <!-- Grid responsivo -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div id="chanclasGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 <!-- Las imágenes se generan con JavaScript -->
             </div>
             
-            <!-- Botón de WhatsApp fijo -->
             <div class="mt-10 text-center">
                 <a href="https://wa.me/5356382909?text=Hola%2C%20me%20interesa%20la%20oferta%20de%20chanclas%20a%20%243%2C500.%20Quiero%20hacer%20un%20pedido%20por%20mayor." 
                    target="_blank"
@@ -91,7 +83,6 @@
                 </a>
             </div>
             
-            <!-- Mensaje de más productos próximamente -->
             <div class="mt-8 text-center text-gray-500 border-t pt-8">
                 <p><i class="fas fa-boxes mr-2 text-cuban-green"></i> Próximamente más productos al por mayor</p>
             </div>
@@ -141,14 +132,17 @@
     <div id="checkout-modal-container"></div>
     <div id="footer-container"></div>
 
-    <!-- Toast de notificación -->
+    <!-- Toast -->
     <div id="cartToast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[200] transition-opacity duration-300 opacity-0 pointer-events-none">
         <p id="cartToastMessage"></p>
     </div>
 
+    <!-- Script principal -->
+    <script src="js/elresolvito.js" defer></script>
+
     <script>
         // ============================================
-        // ARRAY DE IMÁGENES DE CHANCLAS
+        // ARRAY DE IMÁGENES DE CHANCLAS (Postimages)
         // ============================================
         const chanclasImages = [
             "https://i.postimg.cc/Bn5GHz54/chancjas_negras_1(1).jpg",
@@ -167,7 +161,7 @@
         // GENERAR GRID DE IMÁGENES
         // ============================================
         function generarGrid() {
-            const gridContainer = document.querySelector('.grid.grid-cols-2');
+            const gridContainer = document.getElementById('chanclasGrid');
             if (!gridContainer) return;
 
             gridContainer.innerHTML = chanclasImages.map((img, index) => `
@@ -193,23 +187,26 @@
         async function loadComponent(elementId, componentPath) {
             try {
                 const response = await fetch(componentPath);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const html = await response.text();
-                document.getElementById(elementId).innerHTML = html;
+                const el = document.getElementById(elementId);
+                if (el) el.innerHTML = html;
             } catch (error) {
                 console.error(`Error cargando ${componentPath}:`, error);
             }
         }
 
         document.addEventListener('DOMContentLoaded', async function() {
-            await loadComponent('header-container', 'components/header.html');
-            await loadComponent('mobile-menu-container', 'components/mobile-menu.html');
-            await loadComponent('floating-buttons-container', 'components/floating-buttons.html');
-            await loadComponent('image-modal-container', 'components/image-modal.html');
-            await loadComponent('cart-sidebar-container', 'components/cart-sidebar.html');
-            await loadComponent('checkout-modal-container', 'components/checkout-modal.html');
-            await loadComponent('footer-container', 'components/footer.html');
+            // ✅ Rutas corregidas a componentes/ (en español)
+            await loadComponent('header-container', 'componentes/header.html');
+            await loadComponent('mobile-menu-container', 'componentes/mobile-menu.html');
+            await loadComponent('floating-buttons-container', 'componentes/floating-buttons.html');
+            await loadComponent('image-modal-container', 'componentes/image-modal.html');
+            await loadComponent('cart-sidebar-container', 'componentes/cart-sidebar.html');
+            await loadComponent('checkout-modal-container', 'componentes/checkout-modal.html');
+            await loadComponent('footer-container', 'componentes/footer.html');
             
-            generarGrid(); // En lugar de initCarousel
+            generarGrid();
         });
     </script>
 </body>
