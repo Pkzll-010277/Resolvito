@@ -2,7 +2,6 @@
 /* ESTILOS GLOBALES - EL RESOLVITO */
 /* ============================================ */
 
-/* Variables de color - MODO CLARO */
 :root {
     --primary-green: #2E7D32;
     --primary-green-dark: #1B5E20;
@@ -24,10 +23,9 @@
     --text-light: #6B7280;
     --bg-card: #FFFFFF;
     --border-color: #E5E7EB;
-    --image-bg: #FFFFFF; /* Fondo blanco para imagen en ambos modos */
+    --image-bg: #FFFFFF;
 }
 
-/* Variables - MODO OSCURO */
 body.night-mode {
     --bg-light: #0F0F1A;
     --text-primary: #F9FAFB;
@@ -41,7 +39,6 @@ body.night-mode {
     color: var(--text-primary);
 }
 
-/* Estilos base */
 * {
     margin: 0;
     padding: 0;
@@ -68,7 +65,6 @@ h1, h2, h3, h4, h5, h6 {
 /* COMPONENTES COMPARTIDOS */
 /* ============================================ */
 
-/* Header */
 header {
     position: sticky;
     top: 0;
@@ -77,7 +73,6 @@ header {
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-/* Footer */
 footer {
     background: var(--primary-green-dark);
     color: white;
@@ -125,13 +120,7 @@ footer {
 #cartItems::-webkit-scrollbar-track { background: #f1f1f1; }
 #cartItems::-webkit-scrollbar-thumb { background: var(--primary-green); border-radius: 3px; }
 
-#cartSidebar .bg-cuban-green {
-    background-color: #2E7D32 !important;
-    color: white;
-    padding: 16px;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-}
+/* 🔧 Eliminada la regla #cartSidebar .bg-cuban-green que forzaba estilos */
 
 .cart-badge, #cartCount, #floatingCartCount {
     position: absolute;
@@ -151,7 +140,7 @@ footer {
 }
 
 /* ============================================ */
-/* BOTONES FLOTANTES (CORREGIDOS CON !important) */
+/* BOTONES FLOTANTES */
 /* ============================================ */
 .floating-actions {
     position: fixed !important;
@@ -180,13 +169,13 @@ footer {
 .floating-btn:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
 
 /* ============================================ */
-/* MODAL DE IMAGEN (compartido) - VERSIÓN CORREGIDA */
+/* MODAL DE IMAGEN */
 /* ============================================ */
 #imageModal {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.85);
-    z-index: 1100;
+    z-index: 10500; /* 🔧 subido para quedar por encima del carrito (10000) */
     display: none;
     align-items: center;
     justify-content: center;
@@ -196,7 +185,6 @@ footer {
     display: flex; 
 }
 
-/* Contenedor del modal */
 #imageModal .modal-content {
     background: white;
     border-radius: 1rem;
@@ -207,7 +195,6 @@ footer {
     box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5);
 }
 
-/* Botón de cerrar */
 #imageModal .close-button {
     position: absolute;
     top: 0.5rem;
@@ -230,7 +217,6 @@ footer {
     transform: scale(1.1);
 }
 
-/* Imagen dentro del modal */
 #modalImage {
     max-width: 80vw;
     max-height: 70vh;
@@ -240,7 +226,6 @@ footer {
     border-radius: 0.5rem;
 }
 
-/* Nombre de la imagen (opcional) */
 #modalImageName {
     text-align: center;
     margin-top: 0.5rem;
@@ -249,7 +234,6 @@ footer {
     font-weight: 500;
 }
 
-/* Responsive para móvil */
 @media (max-width: 640px) {
     #modalImage {
         max-width: 90vw;
@@ -261,7 +245,7 @@ footer {
 }
 
 /* ============================================ */
-/* TOAST (compartido) */
+/* TOAST */
 /* ============================================ */
 #cartToast {
     position: fixed;
@@ -273,7 +257,7 @@ footer {
     padding: 0.75rem 1.5rem;
     border-radius: 0.5rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    z-index: 200;
+    z-index: 10600; /* 🔧 subido para quedar por encima de todo */
     transition: opacity 0.3s ease;
     pointer-events: none;
     text-align: center;
@@ -284,20 +268,20 @@ footer {
 #cartToast.bg-red-600 { background: #dc2626; }
 
 /* ============================================ */
-/* TRANSICIÓN ENTRE PÁGINAS (compartido) */
+/* TRANSICIÓN ENTRE PÁGINAS */
 /* ============================================ */
 #pageFade {
     position: fixed;
     inset: 0;
     background: white;
-    z-index: 10000;
+    z-index: 100; /* 🔧 bajado de 10000 a 100 para no tapar carrito ni modales */
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s;
 }
 
 /* ============================================ */
-/* TARJETAS DE PRODUCTO (estructura base) */
+/* TARJETAS DE PRODUCTO */
 /* ============================================ */
 .product-card {
     background: var(--bg-card);
@@ -312,7 +296,6 @@ footer {
     box-shadow: var(--shadow-lg);
 }
 
-/* Contenedor de imagen - fondo blanco siempre */
 .product-image-container {
     aspect-ratio: 1 / 1;
     overflow: hidden;
@@ -327,7 +310,6 @@ body.night-mode .product-image-container {
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
-/* ===== IMAGEN - TAMAÑO BASE (95%) ===== */
 .product-image-container img {
     width: auto;
     height: auto;
@@ -348,7 +330,6 @@ body.night-mode .product-image-container {
 
 .product-image-container:hover img { transform: scale(1.05); }
 
-/* Información del producto */
 .product-info { padding: 1rem; }
 .product-categoria {
     font-size: 0.7rem;
@@ -414,7 +395,7 @@ body.night-mode .product-image-container {
 }
 
 /* ============================================ */
-/* MODO OSCURO - ajustes adicionales */
+/* MODO OSCURO */
 /* ============================================ */
 body.night-mode {
     background: var(--bg-dark);
@@ -440,20 +421,14 @@ body.night-mode .product-card:hover { box-shadow: 0 0 15px rgba(46, 125, 50, 0.3
 /* ============================================ */
 /* TÍTULOS PRINCIPALES BLANCOS EN MODO CLARO */
 /* ============================================ */
-
-/* Título "El Resolvito" en el hero */
 .hero-container h1,
 .hero-container .hero-text {
     color: #ffffff !important;
 }
-
-/* Título del servicio de mensajería */
 section:has(.bg-gradient-to-r.from-black\/70) h2,
 section .relative.z-10 h2 {
     color: #ffffff !important;
 }
-
-/* Otros títulos con overlay oscuro */
 .relative.z-10 h1,
 .relative.z-10 h2,
 .relative.z-10 h3 {
@@ -469,26 +444,18 @@ section .relative.z-10 h2 {
     .floating-btn { width: 50px; height: 50px; }
     #cartSidebar { max-height: 90vh; } 
 } 
+
 /* ============================================ */
-/* TUTORIAL FLOTANTE ANIMACIÓN */
+/* TUTORIAL FLOTANTE */
 /* ============================================ */
 @keyframes slideInRight {
-    from {
-        transform: translateX(100%);
-        opacity: 0;
-    }
-    to {
-        transform: translateX(0);
-        opacity: 1;
-    }
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
 }
-
-#tutorial-flotante {
-    animation: slideInRight 0.3s ease;
-}
+#tutorial-flotante { animation: slideInRight 0.3s ease; }
 
 /* ============================================ */
-/* BOTONES UNIFICADOS - MEJORA VISUAL */
+/* BOTONES UNIFICADOS */
 /* ============================================ */
 .producto-wa {
     background: linear-gradient(135deg, #2E7D32, #1B5E20) !important;
@@ -507,25 +474,17 @@ section .relative.z-10 h2 {
     margin-top: 0.5rem;
     color: white;
 }
-
 .producto-wa:hover {
     transform: scale(1.02);
     box-shadow: 0 10px 20px -5px rgba(46, 125, 50, 0.4);
 }
+.producto-wa i { font-size: 1rem; }
 
-.producto-wa i {
-    font-size: 1rem;
-}
-
-/* ============================================ */
-/* MEJORAS PARA EL CARRITO EN MÓVIL */
-/* ============================================ */
 @media (max-width: 640px) {
     .producto-wa {
         padding: 0.6rem;
         font-size: 0.8rem;
     }
-    
     #cartSidebar {
         border-top-left-radius: 1.5rem;
         border-top-right-radius: 1.5rem;
