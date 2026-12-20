@@ -3,7 +3,7 @@
 // ============================================
 
 // 🔴 CAMBIA ESTA URL POR LA URL RAW DE TU CSV EN GITHUB
-const CSV_URL = 'https://raw.githubusercontent.com/elresolvito/elresolvito.github.io/main/data/productos.csv';
+const CSV_URL = 'https://raw.githubusercontent.com/elresolvito/main/data/productos.csv';
 
 // Productos de respaldo (por si falla la conexión)
 const PRODUCTOS_RESERVA = [
@@ -489,9 +489,7 @@ async function cargarProductosDesdeCSV() {
 
 })();
 
-// Exportar variables globales para que otros scripts las usen
-window.PRODUCTS = PRODUCTS;
-window.FEATURED_PRODUCTS = FEATURED_PRODUCTS;
+
 
 window.debugCart = function() {
     console.log('=== DEBUG CARRITO ===');
