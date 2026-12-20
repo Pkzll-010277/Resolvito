@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Servicios - El Resolvito</title>
+    <meta name="description" content="Servicios profesionales en La Habana: contabilidad para TCP y repostería artesanal Dulce César. Confianza y calidad.">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    
+    <!-- ESTILOS (ORDEN CORRECTO) -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/servicios.css">
+    
+    <!-- Fonts y Tailwind -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Config Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'poppins': ['Poppins'], 'opensans': ['Open Sans'] },
+                    colors: {
+                        'cuban-green': '#2E7D32', 
+                        'cuban-dark': '#1B5E20',
+                        'cuban-yellow': '#FFB300', 
+                        'cuban-blue': '#0277BD',
+                        'dulce-rosa': '#FF69B4', 
+                        'dulce-morado': '#9B59B6',
+                        'contador-azul': '#1E3A8A'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800">
+
+    <div id="pageFade" class="fixed inset-0 bg-white z-[100] opacity-0 transition-opacity duration-200 pointer-events-none"></div>
+
+    <!-- Componentes fijos -->
+    <div id="header-container"></div>
+    <div id="mobile-menu-container"></div>
+    <div id="floating-buttons-container"></div>
+
+    <!-- ============================================ -->
+    <!-- CONTENIDO DE SERVICIOS -->
+    <!-- ============================================ -->
+    
+    <!-- Hero -->
+    <section class="servicios-hero">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Nuestros Servicios</h1>
+            <p class="text-xl opacity-90">Profesionales de confianza para ti</p>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Dulce César -->
+                <div class="service-card">
+                    <div class="service-image" style="background: linear-gradient(135deg, #FF69B4, #9B59B6);">
+                        <img src="https://i.postimg.cc/Qxz4FMGg/IMG-20260226-WA0025.jpg" alt="Dulce César">
+                    </div>
+                    <div class="service-content">
+                        <span class="service-badge badge-dulce">✨ NUEVO SERVICIO</span>
+                        <h2 class="service-title dulce">Dulce César</h2>
+                        <p class="service-description">Repostería artesanal para eventos, cafeterías y pedidos especiales. Endulzamos tus momentos.</p>
+                        
+                        <div class="service-tags">
+                            <span class="service-tag">🎂 Tortas</span>
+                            <span class="service-tag">🧁 Cupcakes</span>
+                            <span class="service-tag">🍪 Galletas</span>
+                            <span class="service-tag">📦 Por mayor</span>
+                            <span class="service-tag">☕ Cafeterías</span>
+                        </div>
+                        
+                        <div class="service-price price-dulce">Desde $150</div>
+                        
+                        <a href="https://wa.me/5353342167?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20Dulce%20C%C3%A9sar" target="_blank" class="btn-dulce">
+                            <i class="fab fa-whatsapp mr-2"></i>Contactar a Dulce César
+                        </a>
+                        <p class="text-xs text-center text-gray-400 mt-2">+53 5 3342167</p>
+                    </div>
+                </div>
+                
+                <!-- Contador / Tenedor de Libros -->
+                <div class="service-card">
+                    <div class="service-image" style="background: linear-gradient(135deg, #1E3A8A, #B45309);">
+                        <img src="https://i.postimg.cc/TPPT8GM9/photo-2026-02-15-19-00-24.jpg" alt="Contador">
+                    </div>
+                    <div class="service-content">
+                        <span class="service-badge badge-contador">📊 NUEVO SERVICIO</span>
+                        <h2 class="service-title contador">Contador / Tenedor de Libros</h2>
+                        <p class="service-description">Gestión contable profesional para TCP y pequeños negocios. Trabajo con orden y transparencia.</p>
+                        
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Gestión ONAT</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Registros Obligatorios</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Nómina y Personal</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Fichas de Costo</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Declaración Jurada</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i>Atención personalizada</div>
+                        </div>
+                        
+                        <a href="https://wa.me/5356382909?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20Contador" target="_blank" class="btn-contador mt-4">
+                            <i class="fab fa-whatsapp mr-2"></i>Contactar: 56382909
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <p class="text-center text-gray-500 mt-12">
+                <i class="fas fa-plus-circle mr-2 text-cuban-green"></i> Próximamente más servicios para ti
+            </p>
+        </div>
+    </section>
+
+    <!-- Promoción de Servicios -->
+    <section class="promocion-servicios">
+        <div class="container mx-auto px-4 text-center">
+            <span class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-bold mb-4">📊 SERVICIOS PROFESIONALES</span>
+            <h3>Contabilidad y Repostería</h3>
+            <p class="text-xl mb-6">Todo lo que tu negocio necesita</p>
+            <div class="botones">
+                <a href="https://wa.me/5356382909?text=Hola%2C%20me%20interesa%20el%20servicio%20de%20Contabilidad">Contador: 56382909</a>
+                <a href="https://wa.me/5353342167?text=Hola%2C%20me%20interesa%20Dulce%20C%C3%A9sar">Dulce César: 53342167</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA para emprendimientos -->
+    <section class="cta-emprendimientos">
+        <div class="container mx-auto px-4">
+            <h3>¿Tienes un emprendimiento?</h3>
+            <p class="mb-6">Ofrece tus servicios en El Resolvito y llega a más clientes</p>
+            <a href="https://wa.me/5356382909?text=Hola%2C%20quiero%20ofrecer%20mis%20servicios%20en%20El%20Resolvito" target="_blank">
+                <i class="fab fa-whatsapp mr-2"></i>Contactar para publicar
+            </a>
+        </div>
+    </section>
+
+    <!-- Contenedores para modales y footer -->
+    <div id="image-modal-container"></div>
+    <div id="cart-sidebar-container"></div>
+    <div id="checkout-modal-container"></div>
+    <div id="footer-container"></div>
+
+    <!-- Toast -->
+    <div id="cartToast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[200] transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Scripts -->
+    <script src="js/elresolvito.js" defer></script>
+
+    <script>
+        async function loadComponent(id, path) {
+            const res = await fetch(path);
+            document.getElementById(id).innerHTML = await res.text();
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadComponent('header-container', 'components/header.html');
+            await loadComponent('mobile-menu-container', 'components/mobile-menu.html');
+            await loadComponent('floating-buttons-container', 'components/floating-buttons.html');
+            await loadComponent('image-modal-container', 'components/image-modal.html');
+            await loadComponent('cart-sidebar-container', 'components/cart-sidebar.html');
+            await loadComponent('checkout-modal-container', 'components/checkout-modal.html');
+            await loadComponent('footer-container', 'components/footer.html');
+        });
+    </script>
+</body>
+</html>
