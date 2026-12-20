@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Venta al por Mayor - El Resolvito</title>
+    <meta name="description" content="Productos al por mayor en La Habana. Precios especiales para negocios, cafeterías y emprendedores. Café, malta, refrescos y cerveza.">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ffffff;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        #loadingOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #e2e8f0;
+            border-top-color: #F59E0B;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        #main-content.visible {
+            opacity: 1;
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+        }
+        
+        .product-img-container {
+            height: 280px;
+            overflow: hidden;
+            background-color: #f3f4f6;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-img-container img {
+            transform: scale(1.05);
+        }
+        
+        .badge-mayorista {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 640px) {
+            .product-img-container {
+                height: 200px;
+            }
+        }
+        
+        .section-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .beneficio-card {
+            transition: all 0.3s ease;
+        }
+        .beneficio-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cuban-green': '#2E7D32',
+                        'cuban-dark': '#1B5E20',
+                        'cuban-yellow': '#FFB300',
+                        'cuban-blue': '#0277BD',
+                        'mayorista': '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="loadingOverlay">
+        <div class="loading-spinner mb-4"></div>
+        <div class="text-mayorista font-semibold text-lg">El Resolvito</div>
+        <div class="text-gray-400 text-sm mt-2">Cargando productos al por mayor...</div>
+    </div>
+
+    <div id="main-content">
+        <div id="pageFade" class="fixed inset-0 bg-white z-[100] opacity-0 transition-opacity duration-200 pointer-events-none"></div>
+
+        <div id="header-container"></div>
+        <div id="mobile-menu-container"></div>
+        <div id="floating-buttons-container"></div>
+
+        <!-- Hero Venta por Mayor -->
+        <section class="bg-gradient-to-r from-amber-600 to-orange-600 text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur rounded-full px-4 py-2 mb-6">
+                    <i class="fas fa-chart-line text-amber-200"></i>
+                    <span class="text-sm font-bold uppercase tracking-wider">Para negocios y emprendedores</span>
+                </div>
+                <i class="fas fa-boxes text-6xl md:text-7xl mb-4"></i>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Venta al por Mayor</h1>
+                <p class="text-xl md:text-2xl opacity-90 max-w-2xl mx-auto">
+                    Precios especiales para cafeterías, tiendas y negocios en La Habana
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <div class="bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                        <i class="fas fa-truck"></i> Entregas en La Habana
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                        <i class="fas fa-percent"></i> Descuentos por volumen
+                    </div>
+                    <div class="bg-white/20 backdrop-blur rounded-full px-4 py-2 text-sm">
+                        <i class="fas fa-headset"></i> Atención personalizada
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios Section -->
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gray-800">¿Por qué comprar al por mayor con nosotros?</h2>
+                    <p class="text-gray-600 mt-2">Beneficios exclusivos para tu negocio</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="beneficio-card text-center p-6 bg-white rounded-xl shadow-md">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tag text-2xl text-amber-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Precios competitivos</h3>
+                        <p class="text-sm text-gray-600">Tarifas especiales para compras al por mayor</p>
+                    </div>
+                    <div class="beneficio-card text-center p-6 bg-white rounded-xl shadow-md">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-truck-fast text-2xl text-amber-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Entregas rápidas</h3>
+                        <p class="text-sm text-gray-600">Envíos a toda La Habana en el día</p>
+                    </div>
+                    <div class="beneficio-card text-center p-6 bg-white rounded-xl shadow-md">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-2xl text-amber-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Margen garantizado</h3>
+                        <p class="text-sm text-gray-600">Productos ideales para revender</p>
+                    </div>
+                    <div class="beneficio-card text-center p-6 bg-white rounded-xl shadow-md">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-handshake text-2xl text-amber-600"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Atención personal</h3>
+                        <p class="text-sm text-gray-600">Te ayudamos a armar tu pedido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos al por mayor -->
+        <section class="py-12 section-fade">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold">
+                        <i class="fas fa-boxes mr-3 text-amber-600"></i>Catálogo Mayorista
+                    </h2>
+                    <a href="tienda.html" class="text-cuban-green font-medium hover:underline">
+                        <i class="fas fa-store"></i> Ver tienda regular
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="mayorista-container">
+                    <!-- Productos se cargarán desde JSON -->
+                </div>
+                
+                <div id="no-productos" class="text-center py-12 hidden">
+                    <i class="fas fa-box-open text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">No hay productos disponibles en este momento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA WhatsApp -->
+        <section class="py-16 bg-gradient-to-r from-amber-600 to-orange-600 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-2xl mx-auto">
+                    <i class="fab fa-whatsapp text-5xl mb-4"></i>
+                    <h2 class="text-3xl font-bold mb-3">¿Tienes un negocio o cafetería?</h2>
+                    <p class="text-lg mb-6 opacity-90">
+                        Contáctanos para precios especiales por volumen y acuerdos comerciales
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://wa.me/5356382909?text=Hola,%20quiero%20información%20sobre%20venta%20al%20por%20mayor%20para%20mi%20negocio" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white text-amber-700 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition shadow-lg">
+                            <i class="fab fa-whatsapp"></i> Consultar por mayor
+                        </a>
+                        <a href="tienda.html" class="inline-flex items-center justify-center gap-2 bg-amber-500 text-white px-8 py-3 rounded-full font-bold hover:bg-amber-400 transition shadow-lg">
+                            <i class="fas fa-shopping-cart"></i> Seguir comprando
+                        </a>
+                    </div>
+                    <p class="text-sm opacity-80 mt-4">
+                        Responde en menos de 24 horas | Entregas en La Habana
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modals and Footer -->
+        <div id="image-modal-container"></div>
+        <div id="cart-sidebar-container"></div>
+        <div id="checkout-modal-container"></div>
+        <div id="footer-container"></div>
+
+        <div id="cartToast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[200] transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+    </div>
+
+    <script src="js/elresolvito.js" defer></script>
+    
+    <script>
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.section-fade').forEach(section => {
+            observer.observe(section);
+        });
+        
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const overlay = document.getElementById('loadingOverlay');
+                const mainContent = document.getElementById('main-content');
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    setTimeout(() => overlay.style.display = 'none', 500);
+                }
+                if (mainContent) mainContent.classList.add('visible');
+            }, 800);
+        });
+        
+        setTimeout(function() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay && !overlay.classList.contains('hidden')) {
+                overlay.classList.add('hidden');
+                setTimeout(() => overlay.style.display = 'none', 500);
+            }
+        }, 3000);
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('Inicializando Venta por Mayor...');
+
+            async function loadComponent(id, path) {
+                try {
+                    const response = await fetch(path);
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const html = await response.text();
+                    document.getElementById(id).innerHTML = html;
+                } catch (error) {
+                    console.error(`Error cargando ${path}:`, error);
+                }
+            }
+
+            await loadComponent('header-container', 'components/header.html');
+            await loadComponent('mobile-menu-container', 'components/mobile-menu.html');
+            await loadComponent('floating-buttons-container', 'components/floating-buttons.html');
+            await loadComponent('image-modal-container', 'components/image-modal.html');
+            await loadComponent('cart-sidebar-container', 'components/cart-sidebar.html');
+            await loadComponent('checkout-modal-container', 'components/checkout-modal.html');
+            await loadComponent('footer-container', 'components/footer.html');
+
+            // ==========================================
+            // CARGAR PRODUCTOS DESDE JSON
+            // ==========================================
+            try {
+                const response = await fetch('data/mayorista.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const productos = await response.json();
+                
+                console.log(`✅ ${productos.length} productos mayoristas cargados`);
+                
+                const container = document.getElementById('mayorista-container');
+                const noProductos = document.getElementById('no-productos');
+                
+                if (productos.length === 0) {
+                    container.innerHTML = '';
+                    noProductos.classList.remove('hidden');
+                } else {
+                    noProductos.classList.add('hidden');
+                    
+                    container.innerHTML = productos.map(p => {
+                        const nombreSanitizado = (p.nombre || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                        const imagenUrl = p.imagen || 'https://placehold.co/400x400/F59E0B/white?text=Producto';
+                        const precioNum = parseFloat(p.precio) || 0;
+                        
+                        return `
+                            <div class="product-card relative">
+                                <div class="badge-mayorista">
+                                    <i class="fas fa-chart-line"></i> Mayorista
+                                </div>
+                                <div class="product-img-container" onclick="if(window.openImageModal) window.openImageModal('${imagenUrl}', '${nombreSanitizado}')">
+                                    <img src="${imagenUrl}" alt="${p.nombre}" loading="lazy" onerror="this.src='https://placehold.co/400x400/F59E0B/white?text=${encodeURIComponent(p.nombre)}'">
+                                </div>
+                                <div class="p-3">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs text-amber-600 font-bold">🏪 Venta por mayor</span>
+                                        <span class="text-xs text-gray-400">${p.unidad || 'Unidad'}</span>
+                                    </div>
+                                    <h3 class="font-semibold text-sm line-clamp-2 h-10">${p.nombre || 'Producto'}</h3>
+                                    <p class="text-xs text-gray-500 mt-1 line-clamp-2">${p.descripcion || ''}</p>
+                                    <div class="flex items-center justify-between mt-3">
+                                        <div>
+                                            <span class="text-amber-600 font-bold text-lg">$${precioNum.toLocaleString()}</span>
+                                            <span class="text-xs text-gray-400">/u</span>
+                                        </div>
+                                        <button onclick="if(window.addToCart) window.addToCart({id:${p.id || Math.random()}, nombre:'${nombreSanitizado}', precio:${precioNum}, imagen:'${imagenUrl}', cantidad:1}); else alert('Cargando carrito...');" class="bg-amber-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold hover:bg-amber-700 transition flex items-center gap-1">
+                                            <i class="fas fa-cart-plus"></i> Añadir
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-2">
+                                        <i class="fas fa-tag"></i> Precio por unidad - Consulta descuentos por volumen
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+                
+            } catch (error) {
+                console.error('Error cargando productos:', error);
+                document.getElementById('mayorista-container').innerHTML = '<div class="col-span-4 text-center py-8 text-red-500">Error al cargar los productos. Recarga la página.</div>';
+            }
+
+            if (typeof window.updateCartUI === 'function') {
+                window.updateCartUI();
+            }
+        });
+    </script>
+</body>
+</html>
