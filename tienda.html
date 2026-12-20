@@ -176,13 +176,13 @@
         document.addEventListener('DOMContentLoaded', async () => {
             console.log('Inicializando tienda...');
             
-            await loadComponent('header-container', 'components/header.html');
-            await loadComponent('mobile-menu-container', 'components/mobile-menu.html');
-            await loadComponent('floating-buttons-container', 'components/floating-buttons.html');
-            await loadComponent('image-modal-container', 'components/image-modal.html');
-            await loadComponent('cart-sidebar-container', 'components/cart-sidebar.html');
-            await loadComponent('checkout-modal-container', 'components/checkout-modal.html');
-            await loadComponent('footer-container', 'components/footer.html');
+            await loadComponentes('header-container', 'components/header.html');
+            await loadComponentes('mobile-menu-container', 'components/mobile-menu.html');
+            await loadComponentes('floating-buttons-container', 'components/floating-buttons.html');
+            await loadComponentes('image-modal-container', 'components/image-modal.html');
+            await loadComponentes('cart-sidebar-container', 'components/cart-sidebar.html');
+            await loadComponentes('checkout-modal-container', 'components/checkout-modal.html');
+            await loadComponentes('footer-container', 'components/footer.html');
             
             setTimeout(() => {
                 if (typeof PRODUCTS !== 'undefined') {
