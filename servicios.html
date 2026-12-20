@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     
-    <!-- ESTILOS (ORDEN CORRECTO) -->
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/servicios.css">
     
@@ -20,7 +20,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Config Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -44,15 +43,11 @@
 
     <div id="pageFade" class="fixed inset-0 bg-white z-[100] opacity-0 transition-opacity duration-200 pointer-events-none"></div>
 
-    <!-- Componentes fijos -->
+    <!-- Componentes -->
     <div id="header-container"></div>
     <div id="mobile-menu-container"></div>
     <div id="floating-buttons-container"></div>
 
-    <!-- ============================================ -->
-    <!-- CONTENIDO DE SERVICIOS -->
-    <!-- ============================================ -->
-    
     <!-- Hero -->
     <section class="servicios-hero">
         <div class="container mx-auto px-4">
@@ -156,26 +151,35 @@
     <div id="checkout-modal-container"></div>
     <div id="footer-container"></div>
 
-    <!-- Toast -->
-    <div id="cartToast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[200] transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+    <!-- Toast con el <p> que faltaba -->
+    <div id="cartToast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-[200] transition-opacity duration-300 opacity-0 pointer-events-none">
+        <p id="cartToastMessage"></p>
+    </div>
 
-    <!-- Scripts -->
+    <!-- Script principal -->
     <script src="js/elresolvito.js" defer></script>
 
     <script>
         async function loadComponent(id, path) {
-            const res = await fetch(path);
-            document.getElementById(id).innerHTML = await res.text();
+            try {
+                const res = await fetch(path);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const html = await res.text();
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = html;
+            } catch (error) {
+                console.error(`Error cargando ${path}:`, error);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            await loadComponent('header-container', 'components/header.html');
-            await loadComponent('mobile-menu-container', 'components/mobile-menu.html');
-            await loadComponent('floating-buttons-container', 'components/floating-buttons.html');
-            await loadComponent('image-modal-container', 'components/image-modal.html');
-            await loadComponent('cart-sidebar-container', 'components/cart-sidebar.html');
-            await loadComponent('checkout-modal-container', 'components/checkout-modal.html');
-            await loadComponent('footer-container', 'components/footer.html');
+            await loadComponent('header-container', 'componentes/header.html');
+            await loadComponent('mobile-menu-container', 'componentes/mobile-menu.html');
+            await loadComponent('floating-buttons-container', 'componentes/floating-buttons.html');
+            await loadComponent('image-modal-container', 'componentes/image-modal.html');
+            await loadComponent('cart-sidebar-container', 'componentes/cart-sidebar.html');
+            await loadComponent('checkout-modal-container', 'componentes/checkout-modal.html');
+            await loadComponent('footer-container', 'componentes/footer.html');
         });
     </script>
 </body>
