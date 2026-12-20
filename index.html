@@ -349,10 +349,11 @@
 
     <!-- Scripts -->
     <script src="js/elresolvito.js" defer></script>
-    <script>
+       <script>
         document.addEventListener('DOMContentLoaded', async function() {
             console.log('Inicializando index...');
 
+            // Función corregida (en singular)
             async function loadComponent(id, path) {
                 try {
                     const response = await fetch(path);
@@ -364,38 +365,68 @@
                 }
             }
 
-            await loadComponentes('header-container', 'components/header.html');
-            await loadComponentes('mobile-menu-container', 'components/mobile-menu.html');
-            await loadComponentes('floating-buttons-container', 'components/floating-buttons.html');
-            await loadComponentes('image-modal-container', 'components/image-modal.html');
-            await loadComponentes('cart-sidebar-container', 'components/cart-sidebar.html');
-            await loadComponentes('checkout-modal-container', 'components/checkout-modal.html');
-            await loadComponentes('footer-container', 'components/footer.html');
+            // ✅ Rutas corregidas a "componentes/" (en español)
+            await loadComponent('header-container', 'componentes/header.html');
+            await loadComponent('mobile-menu-container', 'componentes/mobile-menu.html');
+            await loadComponent('floating-buttons-container', 'componentes/floating-buttons.html');
+            await loadComponent('image-modal-container', 'componentes/image-modal.html');
+            await loadComponent('cart-sidebar-container', 'componentes/cart-sidebar.html');
+            await loadComponent('checkout-modal-container', 'componentes/checkout-modal.html');
+            await loadComponent('footer-container', 'componentes/footer.html');
 
-            // Renderizar productos destacados
-            if (typeof FEATURED_PRODUCTS !== 'undefined' && FEATURED_PRODUCTS.length) {
-                const container = document.getElementById('featuredProducts');
-                if (container) {
-                    container.innerHTML = FEATURED_PRODUCTS.map(p => {
-                        if (!p) return '';
-                        return `
-                            <div class="product-card" onclick="location.href='tienda.html'">
-                                <div class="product-image-container">
-                                    <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.src='https://placehold.co/300x300/2E7D32/white?text=${encodeURIComponent(p.nombre)}'">
+            // ESPERAR a que los productos se carguen desde el CSV
+            const esperarProductos = setInterval(() => {
+                if (window.FEATURED_PRODUCTS && window.FEATURED_PRODUCTS.length > 0) {
+                    clearInterval(esperarProductos);
+                    
+                    const container = document.getElementById('featuredProducts');
+                    if (container) {
+                        container.innerHTML = window.FEATURED_PRODUCTS.map(p => {
+                            if (!p) return '';
+                            const nombreSanitizado = (p.nombre || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                            const imagenUrl = p.imagen || 'https://placehold.co/300x300/2E7D32/white?text=Producto';
+                            const precioNum = parseFloat(p.precio) || 0;
+                            
+                            return `
+                                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+                                    <div class="product-image-container aspect-square bg-gray-100 cursor-pointer" onclick="window.openImageModal('${imagenUrl}', '${nombreSanitizado}')">
+                                        <img src="${imagenUrl}" alt="${p.nombre}" loading="lazy" class="w-full h-full object-contain p-2" onerror="this.src='https://placehold.co/300x300/2E7D32/white?text=${encodeURIComponent(p.nombre)}'">
+                                    </div>
+                                    <div class="product-info p-3">
+                                        <h3 class="font-semibold text-sm line-clamp-2">${p.nombre || 'Producto'}</h3>
+                                        <div class="flex items-center justify-between mt-2">
+                                            <span class="text-cuban-green font-bold">$${precioNum.toLocaleString()}</span>
+                                            <button onclick="if(window.addToCart) window.addToCart({id:${p.id || Math.random()}, nombre:'${nombreSanitizado}', precio:${precioNum}, imagen:'${imagenUrl}', cantidad:1}); else alert('Cargando carrito...');" class="bg-cuban-green text-white px-2 py-1 rounded-lg text-xs font-bold hover:bg-cuban-dark transition flex items-center gap-1"><i class="fas fa-cart-plus"></i> Añadir</button>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="product-info p-3">
-                                    <h3 class="font-semibold text-sm line-clamp-2">${p.nombre}</h3>
-                                    <p class="text-cuban-green font-bold mt-1">$${p.precio.toLocaleString()}</p>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
+                            `;
+                        }).join('');
+                    }
+                    console.log(`✅ ${window.FEATURED_PRODUCTS.length} productos destacados renderizados`);
                 }
-            }
+            }, 100);
+            
+            // Timeout por si algo falla
+            setTimeout(() => {
+                clearInterval(esperarProductos);
+                const container = document.getElementById('featuredProducts');
+                if (container && container.innerHTML === '') {
+                    container.innerHTML = '<div class="col-span-4 text-center py-8 text-gray-500">No se pudieron cargar los productos. Recarga la página.</div>';
+                }
+            }, 5000);
 
             if (typeof window.updateCartUI === 'function') {
                 window.updateCartUI();
             }
+            
+            setTimeout(() => {
+                if (typeof window.addToCart === 'function') {
+                    console.log('✅ Carrito funcionando correctamente');
+                } else {
+                    console.warn('⚠️ addToCart no está disponible');
+                }
+            }, 500);
         });
     </script>
 </body>
